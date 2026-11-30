@@ -2197,5 +2197,31 @@
 <script>
 (function(){var A='Víctor Manuel Única Salas · CEIP Capitulaciones de Santa Fe',O='https://vunisal706-droid.github.io/tildes/',H='CAPI-tildes-a507374eaf';window.__capiAutoria={autor:A,original:O,huella:H,licencia:'CC BY-NC-SA 4.0'};function poner(){if(!document.body||document.getElementById('capi-autoria'))return;var d=document.createElement('div');d.id='capi-autoria';d.setAttribute('aria-hidden','true');d.textContent='\u00a9 CEIP Capitulaciones \u00b7 CC BY-NC-SA';d.title=A+' \u00b7 '+H;d.style.cssText='position:fixed;left:6px;bottom:4px;z-index:2147483000;font:10px/1.2 system-ui,sans-serif;color:rgba(60,60,60,.6);background:rgba(255,255,255,.55);padding:1px 5px;border-radius:6px;pointer-events:none';document.body.appendChild(d);var h=location.hostname,ok=!h||/(^|\.)vunisal706-droid\.github\.io$|(^|\.)colegiocapitulaciones\.com$|^localhost$|^127\.0\.0\.1$/.test(h);if(!ok&&!document.getElementById('capi-original')){var b=document.createElement('div');b.id='capi-original';b.innerHTML='Este juego es una obra del <b>CEIP Capitulaciones de Santa Fe</b> ('+A.split(' \u00b7')[0]+'). <a href="'+O+'" style="color:#ffd54a">Juega a la versi\u00f3n original</a>';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:2147483001;background:#0b3a7e;color:#fff;font:13px/1.4 system-ui,sans-serif;padding:6px 10px;text-align:center';document.body.appendChild(b)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner();})();
 </script>
+<style>body.ver-ctl #game-screen .touch-controls{display:flex!important}body.sin-ctl .touch-controls{display:none!important}</style>
+<script>
+/* Pizarra digital: botón 🎮 para mostrar u ocultar los controles en pantalla */
+(function(){
+  var K='tildes-controles';
+  function poner(v){document.body.classList.toggle('ver-ctl',v);document.body.classList.toggle('sin-ctl',!v);b.style.opacity=v?'1':'.7';try{localStorage.setItem(K,v?'1':'0')}catch(e){}}
+  var b=document.createElement('button');b.type='button';b.textContent='🎮';b.title='Controles en pantalla';b.setAttribute('aria-label','Mostrar u ocultar los controles');
+  b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:99999;width:48px;height:48px;border-radius:12px;border:2px solid #333;background:#ffd54a;font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 8px rgba(0,0,0,.3)';
+  var on=false,g=null;try{g=localStorage.getItem(K)}catch(e){}
+  b.addEventListener('click',function(e){e.stopPropagation();g='x';on=!on;poner(on)});
+  function ini(){document.body.appendChild(b);on=g==='1'||(g===null&&navigator.maxTouchPoints>0);if(g!==null||on)poner(on);}
+  window.addEventListener('pointerdown',function(e){if(g===null&&!on&&(e.pointerType==='touch'||e.pointerType==='pen')){on=true;poner(true)}},{passive:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
+})();
+/* Aviso de novedades: sale una sola vez en cada dispositivo */
+(function(){
+  var K='tildes-novedad',ID='2026-11-30-pizarra';
+  try{if(localStorage.getItem(K)===ID)return;}catch(e){return;}
+  function ver(){var d=document.createElement('div');d.setAttribute('role','status');
+  d.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:100000;width:max-content;max-width:calc(100% - 28px);background:#fff8e6;color:#222;border:2px solid #333;border-radius:14px;padding:10px 14px;font:14px/1.35 Arial,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)';
+  d.innerHTML='<span><b>Novedad:</b> en la pizarra digital, pulsa 🎮 (abajo a la derecha) para ver los controles.</span><button type="button" style="border:0;background:#ffb400;color:#222;font:bold 14px Arial;border-radius:9px;padding:6px 12px;cursor:pointer">Vale</button>';
+  function fuera(){try{localStorage.setItem(K,ID);}catch(e){}d.remove();}
+  d.querySelector('button').onclick=fuera;setTimeout(fuera,9000);document.body.appendChild(d);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ver);else ver();
+})();
+</script>
 </body>
 </html>
