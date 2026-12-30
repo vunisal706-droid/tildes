@@ -1,0 +1,114 @@
+/* ══ Aspecto nuevo (dic 2026): todo claro, a pantalla completa ══ */
+:root{--tinta:#2b2350;--morado:#7a3cf0;--ambar:#ffb400;--borde:#e4dcf7}
+html,body{height:100%}
+body{background:linear-gradient(#bfe8ff,#ffeccf);display:block;touch-action:manipulation}
+#game-container{position:absolute;left:50%;top:50%;width:1244px;height:700px;max-width:none;max-height:none;border-radius:0!important;box-shadow:none!important;background:#cdeeff;transform-origin:0 0;color:var(--tinta)}
+.screen{padding:0}
+#game-screen{padding:0;display:none}#game-screen.active{display:block}
+#g3d{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#game-area{position:absolute;left:50%;top:30px;width:900px;height:700px;margin-left:-450px;overflow:visible;z-index:2}
+body.g3d #game-area{visibility:hidden}
+body:not(.g3d) #g3d{display:none}
+/* menús */
+#menu-screen,#players-screen,#mode-screen,#instructions-screen,#results-screen{background:#cdeeff center/cover no-repeat;animation:none}
+#menu-screen{background-image:url(img/fondo1.webp)}#instructions-screen{background-image:url(img/fondo0.webp)}#players-screen{background-image:url(img/fondo4.webp)}#mode-screen{background-image:url(img/fondo2.webp)}#results-screen{background-image:url(img/fondo3.webp)}
+#menu-screen::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 46% 62% at 50% 46%,rgba(255,255,255,.72),rgba(255,255,255,0) 72%)}
+.screen:not(#game-screen)>*{position:relative}
+.game-title,.screen-title,.results-title{font-family:'Fredoka One','Baloo 2','Trebuchet MS',sans-serif;color:var(--morado);-webkit-text-stroke:10px #fff;paint-order:stroke fill;text-shadow:0 5px 0 rgba(60,30,140,.22),0 14px 26px rgba(60,30,140,.28);line-height:1.02;letter-spacing:.5px}
+.game-title{font-size:78px;margin:0 0 10px}
+.game-title b{color:#ff7a00;font-weight:inherit}
+.screen-title{font-size:50px;margin-bottom:26px}
+.results-title{font-size:56px;margin-bottom:22px}
+.game-subtitle{font-size:26px;font-weight:800;color:var(--tinta);margin-bottom:24px;text-shadow:0 0 12px #fff,0 0 12px #fff}
+.school-name{display:none}
+.menu-buttons{max-width:none;width:330px;gap:16px}
+.btn{font-size:25px;font-weight:900;text-transform:none;padding:17px 34px;border-radius:22px;min-height:68px;letter-spacing:.2px}
+.btn-primary{background:linear-gradient(#ffc42e,#ff9d00);color:#3a1d00;box-shadow:0 7px 0 #c96f00,0 14px 24px rgba(120,60,0,.28)}
+.btn-primary:active{transform:translateY(5px);box-shadow:0 2px 0 #c96f00}
+.btn-secondary{background:#fff;color:var(--morado);box-shadow:0 7px 0 #cdbcf5,0 14px 24px rgba(60,30,140,.2)}
+.btn-secondary:active{transform:translateY(5px);box-shadow:0 2px 0 #cdbcf5}
+button:focus-visible,.player-option:focus-visible,.mode-option:focus-visible,.letter-box:focus-visible{outline:5px solid #1f6bff;outline-offset:3px}
+.fig{position:absolute!important;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(20,30,20,.35))}
+.fig.h{width:262px;height:560px;left:7%;bottom:10px;background:url(img/heroe.webp) center bottom/contain no-repeat;animation:sube 3.2s ease-in-out infinite}
+.fig.t{width:390px;height:400px;right:3%;bottom:34px;background:url(img/tildeG.webp) 0 0/200% 100%;animation:sube 2.3s ease-in-out infinite reverse}
+@keyframes sube{50%{transform:translateY(-12px)}}
+.sound-toggle{z-index:600!important;top:9px;right:12px;width:50px;height:50px;background:#fff;border:3px solid var(--borde);border-radius:16px;font-size:24px;box-shadow:0 4px 10px rgba(40,20,90,.2)}
+.sound-toggle:hover{background:#fff;transform:none}
+.players-grid,.mode-options{gap:26px;margin-bottom:34px}
+.player-option,.mode-option{width:210px;height:236px;border-radius:30px;border:5px solid #fff;box-shadow:0 9px 0 rgba(120,60,190,.25),0 20px 34px rgba(60,30,120,.25);justify-content:center}
+.mode-option{width:300px;padding:20px}
+.player-option.selected,.mode-option.selected{border-color:var(--ambar);background:#fff6d8}
+.player-option-num{font-size:84px;line-height:1;color:var(--morado)}.player-option-label{font-size:23px;color:var(--tinta);font-weight:800}
+.mode-icon{width:92px;height:92px;margin-bottom:12px;background:url(img/iconos.webp) 0 0/200% 100%;font-size:0}.mode-option[data-mode=competitive] .mode-icon{background-position:100% 0}
+.mode-title{font-size:29px;font-weight:900;color:var(--tinta)}.mode-desc{font-size:19px;color:#5a5280}
+.instructions-box{background:rgba(255,255,255,.95);backdrop-filter:none;color:var(--tinta);max-width:none;width:1010px;padding:26px 34px;border-radius:30px;box-shadow:0 18px 40px rgba(60,30,20,.3);display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-bottom:22px}
+.instructions-box h3{color:var(--morado);font-size:25px;margin-bottom:5px}.instructions-box p{font-size:19px;line-height:1.35;margin-bottom:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.key-icon{background:#efe9ff;border:2px solid #cdbcf5;border-bottom-width:5px;border-radius:9px;color:var(--tinta);padding:1px 11px;font-family:inherit}
+.pr{width:44px;height:44px;flex:none;background:url(img/premios.webp) 0 0/400% 100%}
+/* marcador */
+.game-hud{background:none;backdrop-filter:none;padding:9px 134px 0 12px;align-items:flex-start;pointer-events:none}
+.hud-section{gap:10px}
+.hud-item,.current-player,.world-badge{background:rgba(255,255,255,.94);color:var(--tinta);border-radius:16px;padding:0 15px;height:50px;font-size:24px;font-weight:900;display:flex;align-items:center;gap:7px;box-shadow:0 4px 10px rgba(40,20,90,.2)}
+.current-player{background:var(--morado);color:#fff}
+.lives-display{gap:4px}.heart{width:34px;height:34px;font-size:0;background:url(img/iconos.webp) 0 0/200% 100%}
+.ico-star{width:34px;height:34px;background:url(img/iconos.webp) 100% 0/200% 100%}
+.world-progress{top:16px;left:50%;width:230px;height:36px;margin:0;border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 4px 10px rgba(40,20,90,.2);padding:7px}
+.world-progress-bar{border-radius:12px;background:linear-gradient(#ffd24a,#ff9d00);min-width:22px}
+.world-progress::after{content:'';position:absolute;inset:7px;border-radius:12px;background:linear-gradient(90deg,transparent calc(33.3% - 2px),#cdbcf5 calc(33.3% - 2px) calc(33.3% + 1px),transparent calc(33.3% + 1px) calc(66.6% - 2px),#cdbcf5 calc(66.6% - 2px) calc(66.6% + 1px),transparent calc(66.6% + 1px))}
+.combo-display{top:70px;left:12px;border-radius:16px;background:linear-gradient(#ff8a3a,#e8461a)}.combo-display>span:first-child{font-size:0}.combo-display>span:first-child::after{content:'Combo';font-size:20px}
+.streak-indicator{top:122px;left:12px;right:auto;border-radius:16px;background:linear-gradient(#ffe07a,#ffb400)}.streak-indicator>span:first-child{font-size:0}.streak-indicator>span:first-child::after{content:'Racha';font-size:19px}.streak-indicator span{font-size:20px}
+.collected-indicator{top:70px;right:12px;background:rgba(255,255,255,.95);border:3px solid var(--ambar);border-radius:18px;padding:4px 14px;animation:perfectPop0 .5s}
+@keyframes perfectPop0{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:none}}
+.collected-indicator span{color:var(--tinta);font-size:22px;font-weight:900}.collected-preview{font-size:0;width:50px;height:50px;border-radius:0;background:url(img/acento.webp) center/contain no-repeat}
+.word-badge{bottom:10px;padding:5px 34px 7px;background:linear-gradient(#fffdf4,#fff0c8);border:4px solid #b8742c;border-radius:20px;backdrop-filter:none;box-shadow:0 7px 0 #7e4a18,0 12px 20px rgba(0,0,0,.35);white-space:nowrap}
+.word-badge-text{font-size:38px;font-weight:900;color:var(--tinta);letter-spacing:3px}
+.touch-controls{bottom:12px;padding:0 14px}
+body.ver-ctl #game-screen .touch-controls{padding-right:74px}
+.touch-btn{width:76px;height:76px;background:rgba(255,255,255,.9);border:4px solid var(--borde);border-radius:22px;color:var(--morado);font-size:32px;box-shadow:0 5px 0 #cdbcf5}
+.touch-btn:active{background:#fff;transform:translateY(4px);box-shadow:none}.touch-btn-jump{width:92px;height:76px;background:linear-gradient(#ffc42e,#ff9d00);color:#3a1d00;border-color:#ffe08a;font-size:36px}
+/* preguntas */
+.modal-overlay{background:rgba(255,255,255,.55);backdrop-filter:blur(5px)}
+.modal-content{position:relative;max-width:none;width:auto;min-width:720px;padding:38px 54px 34px;border-radius:36px;border:6px solid #fff;background:linear-gradient(#fffefa,#fff3d6);box-shadow:0 26px 60px rgba(50,30,100,.4)}
+.modal-content::before{content:'';position:absolute;right:-92px;top:-104px;width:206px;height:211px;background:url(img/tildeG.webp) 100% 0/200% 100%;filter:drop-shadow(0 10px 10px rgba(60,30,20,.3))}
+.modal-title{font-size:36px;color:var(--morado);margin-bottom:22px}
+.modal-word{font-size:62px;gap:9px;margin-bottom:28px;letter-spacing:1px;line-height:1.1}
+.letter-box{position:relative;min-width:66px;padding:10px 8px;border-radius:18px;background:none}
+.letter-box.vowel{background:#fff;box-shadow:0 6px 0 #a9c6f7,0 0 0 4px #cfe0ff;color:#1c4fa8}
+.letter-box.vowel:hover{background:#eef5ff;transform:translateY(-3px)}
+.letter-box.selected{background:linear-gradient(#ffd24a,#ffab00)!important;color:#3a1d00!important;box-shadow:0 6px 0 #c96f00,0 0 0 4px #ffe49a!important}
+.letter-box.selected::after{content:'';position:absolute;left:50%;top:-40px;width:58px;height:58px;margin-left:-20px;background:url(img/acento.webp) center/contain no-repeat;animation:cae .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cae{from{transform:translateY(-50px) rotate(-60deg);opacity:0}}
+#classify-word-display{font-weight:900}
+.classification-options{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-bottom:30px}
+.class-option,.diacritic-btn{font-size:29px;font-weight:900;color:var(--tinta);min-width:270px;min-height:78px;border-radius:22px;background:#fff;border:0;box-shadow:0 6px 0 var(--k,#a9c6f7),0 0 0 4px var(--q,#cfe0ff)}
+.class-option:nth-child(1){--k:#8fc6f5;--q:#cfe8ff}.class-option:nth-child(2){--k:#8edba0;--q:#cdf3d6}.class-option:nth-child(3){--k:#f2b56a;--q:#ffe4c0}.class-option:nth-child(4){--k:#c9a4f5;--q:#eadbff}
+.class-option:hover,.diacritic-btn:hover{background:#fdfbff;transform:translateY(-3px)}
+.class-option.selected{background:linear-gradient(#ffd24a,#ffab00);color:#3a1d00;--k:#c96f00;--q:#ffe49a}
+.modal-btn{font-size:28px;font-weight:900;padding:15px 52px;border-radius:22px;background:linear-gradient(#2fbf62,#159447);box-shadow:0 7px 0 #0c6a31}
+.modal-btn:hover{background:linear-gradient(#36cc6b,#189c4c);transform:none}.modal-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #0c6a31}.modal-btn:disabled{background:#d9d4e6;color:#6d6688;box-shadow:0 7px 0 #bdb6cf}
+.diacritic-sentence{font-size:44px;font-weight:900;color:var(--tinta);max-width:900px;margin-bottom:32px}.diacritic-options{gap:26px}.diacritic-btn{font-size:44px;min-width:220px;min-height:96px}
+.feedback{font-size:74px;top:44%;-webkit-text-stroke:12px #fff;paint-order:stroke fill;white-space:nowrap;text-shadow:0 10px 24px rgba(0,0,0,.3)}
+.feedback.show-correct{color:#12873f}.feedback.show-incorrect{color:#d42a2a;font-size:58px}
+.perfect-level{font-size:46px;-webkit-text-stroke:0;color:#3a1d00;text-shadow:none;border:6px solid #fff;padding:18px 44px}
+.world-intro{background:#cdeeff center/cover no-repeat}
+.world-intro-name{font-size:104px;color:var(--morado);-webkit-text-stroke:14px #fff;paint-order:stroke fill;text-shadow:0 14px 26px rgba(60,30,140,.35)}
+.world-intro-level{font-size:34px;font-weight:900;color:var(--tinta);background:rgba(255,255,255,.94);border-radius:20px;padding:6px 30px;opacity:1}
+.transition-overlay,.pause-overlay{background:rgba(255,255,255,.72);backdrop-filter:blur(7px)}
+.transition-title,.pause-title{color:var(--morado);font-size:58px;-webkit-text-stroke:10px #fff;paint-order:stroke fill}.transition-player{color:var(--tinta);font-size:46px}
+.podium{gap:16px;margin-bottom:28px}.podium-place{min-width:190px;border-radius:26px 26px 0 0;border:5px solid #fff;border-bottom:0;box-shadow:0 14px 26px rgba(60,30,120,.3);justify-content:center;padding:12px 24px}
+.podium-place.first{height:230px}.podium-place.second{height:186px}.podium-place.third{height:150px;background:linear-gradient(#f0a868,#d07a34)}
+.podium-medal{font-size:46px}.podium-name{font-size:25px;color:var(--tinta);text-shadow:none;font-weight:900}.podium-score{font-size:42px;color:var(--tinta);font-weight:900}
+.coop-result{background:rgba(255,255,255,.95);border-radius:30px;padding:26px 60px}.coop-total{font-size:64px;color:var(--morado)}.coop-goal{color:var(--tinta);font-size:25px;opacity:1}.coop-status{font-size:32px;font-weight:900}
+@media (prefers-reduced-motion:reduce){.fig,.screen *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.instructions-box h3,.player-option-num,.modal-title,.feedback,.world-intro-name,.transition-title,.pause-title,.coop-total,.perfect-level,.combo-count{font-family:'Fredoka One','Baloo 2','Trebuchet MS',Nunito,sans-serif}
+.game-title,.screen-title,.results-title,.world-intro-name{font-weight:700}
+#pausa-btn{position:absolute;z-index:101;top:9px;right:72px;width:50px;height:50px;background:#fff;border:3px solid var(--borde);border-radius:16px;box-shadow:0 4px 10px rgba(40,20,90,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}#pausa-btn i{width:7px;height:20px;border-radius:3px;background:var(--morado)}
+/* pantallas de 4:3 */
+.estrecho .world-badge{display:none}.estrecho .world-progress{left:232px;transform:none;width:170px}
+.estrecho .game-title{font-size:64px}.estrecho .fig.h{left:1%;height:410px;width:192px}.estrecho .fig.t{right:0;width:262px;height:269px}.estrecho .instructions-box{width:880px;padding:22px 26px;gap:10px 26px}
+.estrecho .modal-content{min-width:640px;padding:34px 40px 30px}.estrecho .modal-content::before{right:-46px}.estrecho .modal-word{font-size:52px;gap:6px}.estrecho .letter-box{min-width:56px}.estrecho .podium-place{min-width:150px}
+/* mandos en pantalla: andar a la izquierda; subir, bajar y saltar a la derecha */
+.touch-controls{justify-content:flex-start;gap:14px;align-items:flex-end}.touch-controls .control-group:nth-child(2){margin-left:auto}
+body.ver-ctl #game-screen .touch-controls{padding-right:var(--m,74px)}
+body.ver-ctl .estrecho .touch-btn{width:64px}body.ver-ctl .estrecho .touch-btn-jump{width:78px}body.ver-ctl .estrecho .word-badge{left:39%;padding:8px 18px}body.ver-ctl .estrecho .word-badge-text{font-size:28px;letter-spacing:1px}
